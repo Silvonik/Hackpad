@@ -15,11 +15,21 @@ void setup() {
 }
 
 void sendShortcut(char key){
-  Keyboard.press(KEY_LEFT_CTRL);
-  Keyboard.press(key);
-  delay(10);
-  Keyboard.release(key);
-  Keyboard.release(KEY_LEFT_CTRL);
+  Keyboard.press(KEY_LEFT_GUI);
+
+  if (key == 'y'){
+    Keyboard.press(KEY_LEFT_SHIFT);
+    Keyboard.press('z');
+    delay(10);
+    Keyboard.releaseAll();
+  }
+  else
+  {
+    Keyboard.press(key);
+    delay(10);
+    Keyboard.release(key);
+    Keyboard.release(KEY_LEFT_GUI);
+  }
 }
 
 void loop() {
